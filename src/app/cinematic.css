@@ -72,13 +72,32 @@ button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible
 .hero-content p, .dialog-body > p:not(.mock-label) { color: var(--cine-foreground); }
 .eyebrow, .gold-text { color: var(--cine-accent); }
 
-/* Header stays cream, as on the institutional site (#fff6e8, the Hero
-   background its transparent navbar sits on), with the cream-header lockup,
-   #1a1a1a language toggle and red .btnPrimary "Visit website" from brand.css. */
-.site-header { background: #fff6e8; border-bottom: 1px solid rgba(46,46,46,.08); }
-.site-header :focus-visible { outline-color: var(--ap-red); }
-/* Simulated safe-area strips continue the bar they touch. */
-.phone .phone-safe { background: #fff6e8; }
+/* Header: no bar. White ship + LIVE on the left, flag and red .btnPrimary
+   "Visit website" on the right, set straight on a dark background.
+   - Discover (.site-header-overlay): floats over the top of the hero photograph,
+     which carries its own black-to-transparent shade (.hero-top-shade).
+   - Moments: pinned above the gallery on the page's black, no overlay needed.
+   Both put the row's centre ~42px from the top of the screen. */
+.site-header { height: 69px; padding: 0 14px 0 18px; background: transparent; border-bottom: 0; }
+.site-header :focus-visible { outline-color: #fff; }
+/* The language menu is a white card, so its options keep the red focus ring. */
+.site-header .lang-dropdown :focus-visible { outline-color: var(--ap-red); outline-offset: -2px; }
+.site-header-overlay {
+  position: absolute; top: 0; left: 0; right: 0;
+  height: calc(84px + env(safe-area-inset-top, 0px));
+  padding-top: env(safe-area-inset-top, 0px);
+}
+.brand-lockup { gap: 0; }
+.ship-mark { width: 44px; height: auto; aspect-ratio: 131 / 72; object-fit: contain; display: block; flex-shrink: 0; filter: drop-shadow(0 1px 6px rgba(0,0,0,.25)); }
+.site-header .wordmark-divider { height: 16px; width: 1px; margin: 0 7px 0 10px; background: rgba(255,255,255,.85); transform: none; }
+.site-header .wordmark-live { font-family: var(--sans); font-size: 13px; font-weight: 400; letter-spacing: .08em; line-height: 1; color: #fff; text-shadow: 0 1px 8px rgba(0,0,0,.3); }
+.site-header .lang-toggle { color: #fff; }
+.site-header .lang-chevron { opacity: .95; }
+/* Simulated top safe-area strip: page black on Moments, removed on Discover so the
+   photograph reaches the top edge. */
+.phone .phone-safe { background: var(--cine-bg); }
+.phone.phone-live .phone-safe { display: none; }
+.phone.phone-live .screen-scroll { position: relative; }
 .phone .phone-bottom-safe { background: #000; }
 
 
@@ -111,8 +130,25 @@ button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible
 .nav-link.active::before { background: var(--cine-accent); }
 
 /* Discover */
-.hero-carousel { background: var(--cine-bg); }
-.hero-dark { background: linear-gradient(180deg,rgba(0,0,0,.42) 0%,rgba(0,0,0,.05) 30%,rgba(0,0,0,.38) 55%,var(--cine-bg) 100%); }
+/* The hero now starts at the top of the screen, under the header, so it gains the
+   header's height (and any top safe area) to keep its old visible picture area. */
+.hero-carousel { background: var(--cine-bg); height: calc(500px + env(safe-area-inset-top, 0px)); }
+/* Top edge is left to .hero-top-shade; this keeps the lower fade into the page. */
+.hero-dark { background: linear-gradient(180deg,rgba(0,0,0,0) 0%,rgba(0,0,0,.05) 30%,rgba(0,0,0,.38) 55%,var(--cine-bg) 100%); }
+/* Black at the top edge, easing out to fully transparent, so the white header reads
+   on any photograph without looking like a bar. */
+.hero-top-shade {
+  position: absolute; top: 0; left: 0; right: 0;
+  height: calc(190px + env(safe-area-inset-top, 0px));
+  pointer-events: none;
+  background: linear-gradient(180deg,
+    rgba(0,0,0,.72) 0%,
+    rgba(0,0,0,.56) 22%,
+    rgba(0,0,0,.36) 46%,
+    rgba(0,0,0,.16) 70%,
+    rgba(0,0,0,.05) 88%,
+    rgba(0,0,0,0) 100%);
+}
 .featured-tile, .moment-tile { background: var(--cine-surface); }
 /* Carousel end card: dark surface, champagne title type, accent border on hover. */
 .featured-view-all { border-color: var(--cine-line); color: #fbd99b; transition: border-color .35s cubic-bezier(.16,1,.3,1); }
@@ -146,3 +182,13 @@ button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible
 .credits-dialog li span { color: var(--cine-description); }
 .credits-dialog a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 .credits-dialog a:hover { color: var(--cine-accent); }
+
+/* Narrow phones (iPhone SE / small Android): keep the header row on one line. */
+@media (max-width: 365px) {
+  .site-header { padding: 0 10px 0 14px; }
+  .site-header-overlay { padding-top: env(safe-area-inset-top, 0px); }
+  .ship-mark { width: 38px; }
+  .site-header .wordmark-divider { height: 14px; margin: 0 6px 0 8px; }
+  .site-header .wordmark-live { font-size: 11px; }
+  .site-header .website-pill { padding: 0 12px; gap: 6px; font-size: 12px; }
+}

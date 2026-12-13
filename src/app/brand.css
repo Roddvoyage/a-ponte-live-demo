@@ -67,10 +67,9 @@ p { font-family: var(--sans); font-weight: 300; line-height: 1.6; }
   line-height: 1.01;
 }
 
-/* Branded compact header, using actual bridge from public/images/logo.png. */
+/* Branded compact header (cream direction; cinematic.css restyles it for dark backgrounds). */
 .site-header { height: 69px; background: rgba(255,246,232,.98); border-bottom: 1px solid rgba(46,46,46,.08); padding: 0 13px; }
 .brand-lockup { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
-.bridge-mark { width: 52px; height: 23px; object-fit: contain; display: block; flex-shrink: 0; }
 .wordmark-divider { height: 17px; width: 1px; margin: 0 2px 0 1px; background: rgba(188,46,39,.27); transform: none; }
 .wordmark-live { font-family: var(--sans); font-size: 11px; font-weight: 400; letter-spacing: .09em; color: var(--ap-red); }
 .header-actions { gap: 4px; }
@@ -171,7 +170,6 @@ p { font-family: var(--sans); font-weight: 300; line-height: 1.6; }
 @media (max-width: 450px) { .phone { border-radius: 0; } }
 @media (max-width: 365px) {
  .site-header { padding-inline: 8px; }
- .bridge-mark { width: 39px; height: 19px; }
  .wordmark-live { font-size: 9px; }
  .website-pill { padding-inline: 14px; gap: 6px; }
  .interior-head h1 { font-size: 38px; }

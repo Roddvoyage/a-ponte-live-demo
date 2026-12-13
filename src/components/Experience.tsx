@@ -195,8 +195,10 @@ const CAMERA_MESSAGES: Record<CameraErrorKind, keyof Text> = {
   unsupported: "cameraUnsupported", denied: "cameraDenied", unavailable: "cameraUnavailable", busy: "cameraBusy", failed: "cameraFailed",
 };
 
+// The white PONTE LUSO-CAN ship (public/brand/shipwhite.png), used as supplied — the header
+// sits on dark backgrounds only (the hero photograph on Discover, the black page on Moments).
 function Wordmark({ live = true }: { live?: boolean }) {
-  return <span className="brand-lockup"><img className="bridge-mark" src={asset("/brand/logo.png")} alt=""/>{live && <><span className="wordmark-divider"/><span className="wordmark-live">LIVE</span></>}</span>;
+  return <span className="brand-lockup"><img className="ship-mark" src={asset("/brand/shipwhite.png")} width={131} height={72} alt=""/>{live && <><span className="wordmark-divider"/><span className="wordmark-live">LIVE</span></>}</span>;
 }
 
 function Photo({ src, alt, className = "", art = true }: { src: string; alt: string; className?: string; art?: boolean }) {
@@ -476,12 +478,9 @@ export default function Experience({ screen }: { screen: Screen }) {
 
   const shownMoments = MOMENTS.filter((moment) => matchesFilter(moment.countryCode, country));
 
-  return <main className="demo-stage">
-    <div className={`phone phone-${screen}`} id="phone">
-      {screen === "share" && <div className="capture-backdrop" aria-hidden="true"><img src={photoUrl ?? SHARE_PLACEHOLDER_PHOTO} alt=""/></div>}
-      {screen === "share" && stage !== "camera" && <Link href="/live" className="capture-close" aria-label={t.backToDiscover}><Icon name="back" size={20}/></Link>}
-      <div className="phone-safe"/>
-      {screen !== "share" && <header className="site-header">
+  // Discover: the header floats over the top of the hero photograph and scrolls away with it.
+  // Moments: it stays pinned above the gallery, on the page's own black background.
+  const header = screen !== "share" && <header className={`site-header ${screen === "live" ? "site-header-overlay" : ""}`}>
         <Link href="/live" aria-label="A PONTE Live home" className="logo-link"><Wordmark/></Link>
         <div className="header-actions">
           <div className="lang-switcher">
@@ -495,14 +494,23 @@ export default function Experience({ screen }: { screen: Screen }) {
           </div>
           <a className="website-pill" href={COMPANY_URL} target="_blank" rel="noopener noreferrer"><span>{t.website}</span><Icon name="external" size={12}/></a>
         </div>
-      </header>}
+      </header>;
+
+  return <main className="demo-stage">
+    <div className={`phone phone-${screen}`} id="phone">
+      {screen === "share" && <div className="capture-backdrop" aria-hidden="true"><img src={photoUrl ?? SHARE_PLACEHOLDER_PHOTO} alt=""/></div>}
+      {screen === "share" && stage !== "camera" && <Link href="/live" className="capture-close" aria-label={t.backToDiscover}><Icon name="back" size={20}/></Link>}
+      <div className="phone-safe"/>
+      {screen === "moments" && header}
 
       <div className="screen-scroll" key={screen}>
+        {screen === "live" && header}
 
         {screen === "live" && <section className="live-screen">
           <div className="hero-carousel">
             <div className="hero-photos" aria-hidden="true">{shots.map((shot) => <HeroLayer key={shot.id} {...HERO_PHOTOS[shot.photo]} fadeIn={shot.id > 0}/>)}</div>
             <div className="hero-dark"/>
+            <div className="hero-top-shade"/>
             <div className="hero-content"><div key={heroText.index} className={`hero-copy ${heroText.entering ? "is-entering" : ""} ${heroText.leaving ? "is-leaving" : ""}`}><h1>{SLIDE_COPY[lang][heroText.index].title}</h1><p>{SLIDE_COPY[lang][heroText.index].body}</p></div></div>
             <div className="slide-controls"><div className="slide-arrows"><button type="button" aria-label="Previous photo" onClick={() => showPhoto(-1)}><Icon name="left"/></button><button type="button" aria-label="Next photo" onClick={() => showPhoto(1)}><Icon name="right"/></button></div></div>
           </div>
